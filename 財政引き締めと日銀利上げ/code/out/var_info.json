@@ -1,0 +1,11 @@
+{
+ "lag_aic": 2,
+ "lag_bic": 2,
+ "lag_used": 2,
+ "nobs": 181,
+ "start": "1981Q3",
+ "end": "2026Q3",
+ "shock_size_call_pp": 0.25848704115141846,
+ "shock_size_capb_pp": 0.1596190536597365,
+ "shock_size_csi_pt": 1.5688888248168578
+}

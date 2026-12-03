@@ -1,0 +1,9 @@
+{
+ "qe": "2026年7-9月期 1次速報",
+ "qe_url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263/gdemenuja.html",
+ "boj_url": "https://www.stat-search.boj.or.jp/api/v1/getDataCode?format=json&lang=en&db=FM02&code=STRACLUCON,STRACLCOON&startDate=196001",
+ "eo_url": "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO@DF_EO,/JPN.NLGQ+NLGQA+NLGXQA+NLGXQ+SRATIO+GGFLQ.A?startPeriod=1975&format=csvfilewithlabels",
+ "retro_url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/h27_retroactive/tables/gaku-jk_2780.csv",
+ "mof_url": "https://www.mof.go.jp/jgbs/reference/interest_rate/data/jgbcm_all.csv",
+ "saving_gap_EO_to_ESRI": -0.5081249214323457
+}

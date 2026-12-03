@@ -1,0 +1,217 @@
+model,resp,h,coef,se,p,n,sample/notes
+mon_full,ly,4,0.749,0.568,0.187,165,1981Q2–2025Q3
+mon_full,ly,8,1.099,1.066,0.302,157,1981Q2–2024Q3
+mon_full,ly,12,0.25,1.276,0.844,149,1981Q2–2023Q3
+mon_full,lc,4,0.78,0.503,0.121,165,1981Q2–2025Q3
+mon_full,lc,8,1.348,0.701,0.054,157,1981Q2–2024Q3
+mon_full,lc,12,0.434,0.864,0.615,149,1981Q2–2023Q3
+mon_full,lp,4,0.424,0.177,0.017,165,1981Q2–2025Q3
+mon_full,lp,8,0.498,0.291,0.087,157,1981Q2–2024Q3
+mon_full,lp,12,0.494,0.399,0.215,149,1981Q2–2023Q3
+mon_full,unemp,4,0.004,0.063,0.949,165,1981Q2–2025Q3
+mon_full,unemp,8,0.006,0.124,0.961,157,1981Q2–2024Q3
+mon_full,unemp,12,-0.135,0.166,0.416,149,1981Q2–2023Q3
+mon_pre2008,ly,4,0.737,0.51,0.149,111,1981Q2–2008Q4
+mon_pre2008,ly,8,1.173,0.876,0.181,111,1981Q2–2008Q4
+mon_pre2008,ly,12,0.514,1.122,0.647,111,1981Q2–2008Q4
+mon_pre2008,lc,4,0.717,0.496,0.148,111,1981Q2–2008Q4
+mon_pre2008,lc,8,0.957,0.493,0.052,111,1981Q2–2008Q4
+mon_pre2008,lc,12,0.789,0.756,0.297,111,1981Q2–2008Q4
+mon_pre2008,lp,4,0.579,0.205,0.005,111,1981Q2–2008Q4
+mon_pre2008,lp,8,0.451,0.375,0.229,111,1981Q2–2008Q4
+mon_pre2008,lp,12,0.417,0.404,0.302,111,1981Q2–2008Q4
+mon_pre2008,unemp,4,-0.051,0.058,0.376,111,1981Q2–2008Q4
+mon_pre2008,unemp,8,-0.035,0.108,0.743,111,1981Q2–2008Q4
+mon_pre2008,unemp,12,-0.113,0.109,0.301,111,1981Q2–2008Q4
+mon_jgb2,ly,4,0.53,0.526,0.313,165,1981Q2–2025Q3
+mon_jgb2,ly,8,0.976,0.865,0.259,157,1981Q2–2024Q3
+mon_jgb2,ly,12,0.465,0.97,0.631,149,1981Q2–2023Q3
+mon_jgb2,lc,4,0.697,0.387,0.071,165,1981Q2–2025Q3
+mon_jgb2,lc,8,1.391,0.57,0.015,157,1981Q2–2024Q3
+mon_jgb2,lc,12,0.479,0.569,0.401,149,1981Q2–2023Q3
+mon_jgb2,lp,4,0.225,0.193,0.245,165,1981Q2–2025Q3
+mon_jgb2,lp,8,0.031,0.383,0.936,157,1981Q2–2024Q3
+mon_jgb2,lp,12,0.019,0.439,0.966,149,1981Q2–2023Q3
+mon_jgb2,unemp,4,-0.047,0.055,0.392,165,1981Q2–2025Q3
+mon_jgb2,unemp,8,-0.04,0.123,0.743,157,1981Q2–2024Q3
+mon_jgb2,unemp,12,-0.152,0.156,0.327,149,1981Q2–2023Q3
+mon_rich,ly,4,0.915,0.503,0.069,165,1981Q2–2025Q3
+mon_rich,ly,8,1.006,0.987,0.308,157,1981Q2–2024Q3
+mon_rich,ly,12,0.198,1.104,0.858,149,1981Q2–2023Q3
+mon_rich,lc,4,0.754,0.448,0.092,165,1981Q2–2025Q3
+mon_rich,lc,8,1.382,0.644,0.032,157,1981Q2–2024Q3
+mon_rich,lc,12,0.443,0.762,0.562,149,1981Q2–2023Q3
+mon_rich,lp,4,0.413,0.181,0.022,165,1981Q2–2025Q3
+mon_rich,lp,8,0.341,0.284,0.23,157,1981Q2–2024Q3
+mon_rich,lp,12,0.269,0.374,0.472,149,1981Q2–2023Q3
+mon_rich,unemp,4,-0.023,0.057,0.681,165,1981Q2–2025Q3
+mon_rich,unemp,8,-0.006,0.123,0.96,157,1981Q2–2024Q3
+mon_rich,unemp,12,-0.119,0.147,0.421,149,1981Q2–2023Q3
+mon_hikeonly,ly,4,2.431,2.163,0.261,165,1981Q2–2025Q3
+mon_hikeonly,ly,8,3.766,2.01,0.061,157,1981Q2–2024Q3
+mon_hikeonly,ly,12,0.424,2.868,0.882,149,1981Q2–2023Q3
+mon_hikeonly,lc,4,3.132,1.499,0.037,165,1981Q2–2025Q3
+mon_hikeonly,lc,8,3.836,1.406,0.006,157,1981Q2–2024Q3
+mon_hikeonly,lc,12,1.361,1.545,0.378,149,1981Q2–2023Q3
+mon_hikeonly,lp,4,-0.642,0.544,0.238,165,1981Q2–2025Q3
+mon_hikeonly,lp,8,0.269,1.105,0.808,157,1981Q2–2024Q3
+mon_hikeonly,lp,12,-0.005,1.123,0.996,149,1981Q2–2023Q3
+mon_hikeonly,unemp,4,-0.197,0.229,0.39,165,1981Q2–2025Q3
+mon_hikeonly,unemp,8,-0.581,0.316,0.066,157,1981Q2–2024Q3
+mon_hikeonly,unemp,12,-0.387,0.342,0.258,149,1981Q2–2023Q3
+fis_cont,ly,4,0.441,0.401,0.271,165,1981Q2–2025Q3
+fis_cont,ly,8,1.135,0.527,0.031,157,1981Q2–2024Q3
+fis_cont,ly,12,1.347,0.513,0.009,149,1981Q2–2023Q3
+fis_cont,lc,4,-0.173,0.274,0.528,165,1981Q2–2025Q3
+fis_cont,lc,8,0.486,0.342,0.156,157,1981Q2–2024Q3
+fis_cont,lc,12,0.832,0.335,0.013,149,1981Q2–2023Q3
+fis_cont,lp,4,0.037,0.118,0.756,165,1981Q2–2025Q3
+fis_cont,lp,8,0.007,0.166,0.965,157,1981Q2–2024Q3
+fis_cont,lp,12,0.15,0.28,0.593,149,1981Q2–2023Q3
+fis_cont,unemp,4,-0.037,0.045,0.412,165,1981Q2–2025Q3
+fis_cont,unemp,8,-0.078,0.071,0.269,157,1981Q2–2024Q3
+fis_cont,unemp,12,-0.142,0.067,0.033,149,1981Q2–2023Q3
+fis_dummy,ly,4,1.308,0.824,0.113,165,1981Q2–2025Q3
+fis_dummy,ly,8,2.208,1.073,0.04,157,1981Q2–2024Q3
+fis_dummy,ly,12,1.985,1.321,0.133,149,1981Q2–2023Q3
+fis_dummy,lc,4,0.085,0.527,0.872,165,1981Q2–2025Q3
+fis_dummy,lc,8,1.029,0.697,0.14,157,1981Q2–2024Q3
+fis_dummy,lc,12,1.28,0.744,0.085,149,1981Q2–2023Q3
+fis_dummy,lp,4,0.052,0.203,0.799,165,1981Q2–2025Q3
+fis_dummy,lp,8,-0.047,0.325,0.886,157,1981Q2–2024Q3
+fis_dummy,lp,12,-0.223,0.518,0.668,149,1981Q2–2023Q3
+fis_dummy,unemp,4,-0.059,0.089,0.506,165,1981Q2–2025Q3
+fis_dummy,unemp,8,-0.103,0.143,0.47,157,1981Q2–2024Q3
+fis_dummy,unemp,12,-0.131,0.168,0.436,149,1981Q2–2023Q3
+ctax,ly,4,-0.114,1.78,0.949,165,1981Q2–2025Q3
+ctax,ly,8,-0.59,2.384,0.805,157,1981Q2–2024Q3
+ctax,ly,12,0.457,2.099,0.827,149,1981Q2–2023Q3
+ctax,lc,4,-1.012,1.881,0.591,165,1981Q2–2025Q3
+ctax,lc,8,-1.532,1.501,0.307,157,1981Q2–2024Q3
+ctax,lc,12,-0.77,1.774,0.664,149,1981Q2–2023Q3
+ctax,lp,4,0.755,0.437,0.084,165,1981Q2–2025Q3
+ctax,lp,8,-0.138,1.189,0.908,157,1981Q2–2024Q3
+ctax,lp,12,-0.705,1.886,0.709,149,1981Q2–2023Q3
+ctax,unemp,4,0.047,0.194,0.81,165,1981Q2–2025Q3
+ctax,unemp,8,0.075,0.379,0.844,157,1981Q2–2024Q3
+ctax,unemp,12,-0.008,0.392,0.983,149,1981Q2–2023Q3
+monstate_FC_l [state=1],ly,4,-0.89,0.847,,165,
+monstate_FC_l [state=0],ly,4,1.266,0.653,0.041,165,p=diff test
+monstate_FC_l [state=1],ly,8,-0.146,1.012,,157,
+monstate_FC_l [state=0],ly,8,1.676,1.267,0.319,157,p=diff test
+monstate_FC_l [state=1],ly,12,-1.797,1.715,,149,
+monstate_FC_l [state=0],ly,12,1.046,1.581,0.298,149,p=diff test
+monstate_FC_l [state=1],lc,4,-0.722,0.662,,165,
+monstate_FC_l [state=0],lc,4,1.237,0.599,0.033,165,p=diff test
+monstate_FC_l [state=1],lc,8,0.631,0.793,,157,
+monstate_FC_l [state=0],lc,8,1.609,0.883,0.455,157,p=diff test
+monstate_FC_l [state=1],lc,12,-0.964,1.116,,149,
+monstate_FC_l [state=0],lc,12,0.824,1.069,0.249,149,p=diff test
+monstate_FC_l [state=1],lp,4,-0.401,0.196,,165,
+monstate_FC_l [state=0],lp,4,0.754,0.244,0.0,165,p=diff test
+monstate_FC_l [state=1],lp,8,-1.002,0.487,,157,
+monstate_FC_l [state=0],lp,8,1.017,0.466,0.008,157,p=diff test
+monstate_FC_l [state=1],lp,12,-2.289,0.533,,149,
+monstate_FC_l [state=0],lp,12,1.512,0.456,0.0,149,p=diff test
+monstate_FC_l [state=1],unemp,4,0.128,0.109,,165,
+monstate_FC_l [state=0],unemp,4,-0.05,0.084,0.234,165,p=diff test
+monstate_FC_l [state=1],unemp,8,0.182,0.131,,157,
+monstate_FC_l [state=0],unemp,8,-0.087,0.14,0.159,157,p=diff test
+monstate_FC_l [state=1],unemp,12,0.169,0.231,,149,
+monstate_FC_l [state=0],unemp,12,-0.278,0.183,0.199,149,p=diff test
+monstate_FC_l_1985 [state=1],ly,4,-1.529,1.279,,150,
+monstate_FC_l_1985 [state=0],ly,4,1.484,0.774,0.033,150,p=diff test
+monstate_FC_l_1985 [state=1],ly,8,2.017,1.551,,142,
+monstate_FC_l_1985 [state=0],ly,8,1.82,1.164,0.901,142,p=diff test
+monstate_FC_l_1985 [state=1],ly,12,0.789,2.281,,134,
+monstate_FC_l_1985 [state=0],ly,12,1.088,1.392,0.916,134,p=diff test
+monstate_FC_l_1985 [state=1],lc,4,-0.154,0.949,,150,
+monstate_FC_l_1985 [state=0],lc,4,1.466,0.645,0.136,150,p=diff test
+monstate_FC_l_1985 [state=1],lc,8,2.329,1.164,,142,
+monstate_FC_l_1985 [state=0],lc,8,2.144,0.844,0.86,142,p=diff test
+monstate_FC_l_1985 [state=1],lc,12,-0.513,1.572,,134,
+monstate_FC_l_1985 [state=0],lc,12,1.019,1.007,0.418,134,p=diff test
+monstate_FC_l_1985 [state=1],lp,4,-0.265,0.359,,150,
+monstate_FC_l_1985 [state=0],lp,4,0.637,0.288,0.046,150,p=diff test
+monstate_FC_l_1985 [state=1],lp,8,-1.004,0.802,,142,
+monstate_FC_l_1985 [state=0],lp,8,0.749,0.511,0.049,142,p=diff test
+monstate_FC_l_1985 [state=1],lp,12,-1.4,0.988,,134,
+monstate_FC_l_1985 [state=0],lp,12,1.034,0.588,0.01,134,p=diff test
+monstate_FC_l_1985 [state=1],unemp,4,0.163,0.14,,150,
+monstate_FC_l_1985 [state=0],unemp,4,-0.132,0.085,0.066,150,p=diff test
+monstate_FC_l_1985 [state=1],unemp,8,0.034,0.203,,142,
+monstate_FC_l_1985 [state=0],unemp,8,-0.224,0.14,0.182,142,p=diff test
+monstate_FC_l_1985 [state=1],unemp,12,-0.049,0.247,,134,
+monstate_FC_l_1985 [state=0],unemp,12,-0.454,0.179,0.241,134,p=diff test
+monstate_weakconf [state=1],ly,4,1.661,0.682,,165,
+monstate_weakconf [state=0],ly,4,-0.19,0.598,0.02,165,p=diff test
+monstate_weakconf [state=1],ly,8,1.625,1.744,,157,
+monstate_weakconf [state=0],ly,8,0.232,0.65,0.449,157,p=diff test
+monstate_weakconf [state=1],ly,12,0.484,2.03,,149,
+monstate_weakconf [state=0],ly,12,-0.205,1.146,0.779,149,p=diff test
+monstate_weakconf [state=1],lc,4,1.138,0.675,,165,
+monstate_weakconf [state=0],lc,4,0.351,0.55,0.317,165,p=diff test
+monstate_weakconf [state=1],lc,8,1.244,1.118,,157,
+monstate_weakconf [state=0],lc,8,1.393,0.599,0.911,157,p=diff test
+monstate_weakconf [state=1],lc,12,0.184,1.16,,149,
+monstate_weakconf [state=0],lc,12,0.872,0.949,0.638,149,p=diff test
+monstate_weakconf [state=1],lp,4,0.796,0.273,,165,
+monstate_weakconf [state=0],lp,4,0.13,0.237,0.094,165,p=diff test
+monstate_weakconf [state=1],lp,8,1.285,0.435,,157,
+monstate_weakconf [state=0],lp,8,-0.142,0.403,0.033,157,p=diff test
+monstate_weakconf [state=1],lp,12,1.561,0.614,,149,
+monstate_weakconf [state=0],lp,12,-0.604,0.521,0.009,149,p=diff test
+monstate_weakconf [state=1],unemp,4,-0.056,0.077,,165,
+monstate_weakconf [state=0],unemp,4,0.003,0.065,0.521,165,p=diff test
+monstate_weakconf [state=1],unemp,8,-0.062,0.192,,157,
+monstate_weakconf [state=0],unemp,8,0.01,0.106,0.713,157,p=diff test
+monstate_weakconf [state=1],unemp,12,-0.12,0.234,,149,
+monstate_weakconf [state=0],unemp,12,-0.221,0.137,0.695,149,p=diff test
+monstate_savup [state=1],ly,4,4.195,1.0,,162,
+monstate_savup [state=0],ly,4,-0.538,0.585,0.0,162,p=diff test
+monstate_savup [state=1],ly,8,6.238,1.22,,154,
+monstate_savup [state=0],ly,8,-0.69,0.59,0.0,154,p=diff test
+monstate_savup [state=1],ly,12,5.667,1.453,,146,
+monstate_savup [state=0],ly,12,-1.116,0.694,0.0,146,p=diff test
+monstate_savup [state=1],lc,4,3.596,0.842,,162,
+monstate_savup [state=0],lc,4,-0.163,0.305,0.0,162,p=diff test
+monstate_savup [state=1],lc,8,4.524,0.91,,154,
+monstate_savup [state=0],lc,8,0.346,0.52,0.0,154,p=diff test
+monstate_savup [state=1],lc,12,3.394,1.154,,146,
+monstate_savup [state=0],lc,12,-0.488,0.518,0.001,146,p=diff test
+monstate_savup [state=1],lp,4,0.153,0.369,,162,
+monstate_savup [state=0],lp,4,0.568,0.2,0.313,162,p=diff test
+monstate_savup [state=1],lp,8,0.55,0.644,,154,
+monstate_savup [state=0],lp,8,0.48,0.398,0.929,154,p=diff test
+monstate_savup [state=1],lp,12,1.076,0.947,,146,
+monstate_savup [state=0],lp,12,0.232,0.472,0.434,146,p=diff test
+monstate_savup [state=1],unemp,4,-0.151,0.152,,162,
+monstate_savup [state=0],unemp,4,0.065,0.066,0.138,162,p=diff test
+monstate_savup [state=1],unemp,8,-0.508,0.217,,154,
+monstate_savup [state=0],unemp,8,0.192,0.074,0.001,154,p=diff test
+monstate_savup [state=1],unemp,12,-0.725,0.196,,146,
+monstate_savup [state=0],unemp,12,0.025,0.124,0.0,146,p=diff test
+fisstate_H4 [state=1],ly,4,1.968,2.798,,165,
+fisstate_H4 [state=0],ly,4,0.36,0.413,0.565,165,p=diff test
+fisstate_H4 [state=1],ly,8,2.461,1.461,,157,
+fisstate_H4 [state=0],ly,8,0.914,0.6,0.394,157,p=diff test
+fisstate_H4 [state=1],ly,12,3.577,1.894,,149,
+fisstate_H4 [state=0],ly,12,1.01,0.578,0.191,149,p=diff test
+fisstate_H4 [state=1],lc,4,2.463,1.492,,165,
+fisstate_H4 [state=0],lc,4,-0.275,0.282,0.079,165,p=diff test
+fisstate_H4 [state=1],lc,8,1.393,1.041,,157,
+fisstate_H4 [state=0],lc,8,0.372,0.398,0.424,157,p=diff test
+fisstate_H4 [state=1],lc,12,2.508,1.183,,149,
+fisstate_H4 [state=0],lc,12,0.642,0.37,0.144,149,p=diff test
+fisstate_H4 [state=1],lp,4,-1.312,0.386,,165,
+fisstate_H4 [state=0],lp,4,0.131,0.127,0.001,165,p=diff test
+fisstate_H4 [state=1],lp,8,-1.138,0.644,,157,
+fisstate_H4 [state=0],lp,8,0.071,0.176,0.079,157,p=diff test
+fisstate_H4 [state=1],lp,12,0.046,0.708,,149,
+fisstate_H4 [state=0],lp,12,0.113,0.306,0.939,149,p=diff test
+fisstate_H4 [state=1],unemp,4,0.164,0.275,,165,
+fisstate_H4 [state=0],unemp,4,-0.04,0.045,0.456,165,p=diff test
+fisstate_H4 [state=1],unemp,8,-0.299,0.292,,157,
+fisstate_H4 [state=0],unemp,8,-0.046,0.08,0.435,157,p=diff test
+fisstate_H4 [state=1],unemp,12,-0.685,0.281,,149,
+fisstate_H4 [state=0],unemp,12,-0.079,0.088,0.063,149,p=diff test
