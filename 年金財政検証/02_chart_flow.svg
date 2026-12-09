@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 396" role="img" aria-label="減らすのは国から入るお金だけ。積立金は引き出さない" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
+<rect width="760" height="396" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9a9a90"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b74d6"/></marker></defs>
+<text x="24" y="32" font-size="15" font-weight="600" fill="#1f1f1f" text-anchor="start">減らすのは「国から入るお金」だけ。積立金は引き出さない</text>
+<g fill="none" stroke="#9a9a90" stroke-width="1.25"><path d="M244 90L316 152" marker-end="url(#a)"/><path d="M244 170H316" marker-end="url(#a)"/><path d="M244 250L316 188" marker-end="url(#a)"/><path d="M496 170H568" marker-end="url(#a)"/><path d="M406 198V262" marker-end="url(#a)"/></g>
+<path d="M134 278V312" fill="none" stroke="#2b74d6" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#b)"/>
+<rect x="24" y="62" width="220" height="56" rx="8" fill="#ffffff" stroke="#9a9a90" stroke-width="1.25"/>
+<text x="134" y="86" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">保険料</text>
+<text x="134" y="106" font-size="11.5" font-weight="400" fill="#5a5a5a" text-anchor="middle">働く人と会社が払う（変えない）</text>
+<rect x="24" y="142" width="220" height="56" rx="8" fill="#ffffff" stroke="#9a9a90" stroke-width="1.25"/>
+<text x="134" y="166" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">運用収入</text>
+<text x="134" y="186" font-size="11.5" font-weight="400" fill="#5a5a5a" text-anchor="middle">積立金を運用した利益</text>
+<rect x="24" y="222" width="220" height="56" rx="8" fill="#e3eefb" stroke="#2b74d6" stroke-width="2"/>
+<text x="134" y="246" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">国庫負担（国のお金）</text>
+<text x="134" y="266" font-size="11.5" font-weight="400" fill="#1f1f1f" text-anchor="middle">ここを年2兆円減らす</text>
+<rect x="24" y="312" width="220" height="56" rx="8" fill="#e3eefb" stroke="#2b74d6" stroke-width="2"/>
+<text x="134" y="336" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">防衛費へ</text>
+<text x="134" y="356" font-size="11.5" font-weight="400" fill="#1f1f1f" text-anchor="middle">増税の約1.3兆円を上回る</text>
+<text x="146" y="300" font-size="11.5" font-weight="400" fill="#5a5a5a" text-anchor="start">2027年度 2.0兆円</text>
+<rect x="316" y="142" width="180" height="56" rx="8" fill="#ffffff" stroke="#9a9a90" stroke-width="1.25"/>
+<text x="406" y="166" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">年金の財布</text>
+<text x="406" y="186" font-size="11.5" font-weight="400" fill="#5a5a5a" text-anchor="middle">厚生年金</text>
+<rect x="568" y="142" width="168" height="56" rx="8" fill="#ffffff" stroke="#9a9a90" stroke-width="1.25"/>
+<text x="652" y="166" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">年金の支払い</text>
+<text x="652" y="186" font-size="11.5" font-weight="400" fill="#5a5a5a" text-anchor="middle">いまの受給者へ</text>
+<rect x="316" y="262" width="180" height="56" rx="8" fill="#ffffff" stroke="#9a9a90" stroke-width="1.25"/>
+<text x="406" y="286" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">積立金（貯金）</text>
+<text x="406" y="306" font-size="11.5" font-weight="400" fill="#5a5a5a" text-anchor="middle">取り崩しはしない</text>
+<text x="416" y="234" font-size="11.5" font-weight="400" fill="#5a5a5a" text-anchor="start">使い切らなかった分</text>
+</svg>
