@@ -333,3 +333,9 @@ X @hitori_haitou（さいもん氏）が公表した底打ちチェックリス�
 Nous Research のオープンソースAIエージェント「Hermes Agent」を、Metaの個人AIエージェント「Muse」の利用者向けに紹介する記事です。
 
 - [HermesAgent入門/01\_Museユーザーのための\_Hermes\_Agent入門](https://p72.github.io/note-draft/HermesAgent%E5%85%A5%E9%96%80/01_Muse%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE_Hermes_Agent%E5%85%A5%E9%96%80.html)（[GitHub](https://github.com/p72/note-draft/blob/main/HermesAgent%E5%85%A5%E9%96%80/01_Muse%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE_Hermes_Agent%E5%85%A5%E9%96%80.md)）（Museの概念（メモリ、スキル、定期実行、コネクタ、Secure Vault）がHermesではどう対応するかを、公式ドキュメントに基づいて整理した。あわせて導入初日の作業として、claude.aiのカスタムスキル15個の持ち込み、財務省データによる国債イールドカーブの描画、claude.aiメモリの3分類による移行、GitHub連携を記録する）
+
+## ガソリン消費の減少
+
+内閣府の国民経済計算・四半期別GDP速報、総務省の家計調査・消費者物価指数（e-Stat API）、国土交通省の自動車燃料消費量調査をもとに、2019年以降の家計のガソリン消費の減少を、走行キロと燃料原単位への分解と需要関数の推計で分析した記事です。
+
+- [ガソリン消費の減少/01\_ガソリン消費はなぜ減ったのか](https://p72.github.io/note-draft/%E3%82%AC%E3%82%BD%E3%83%AA%E3%83%B3%E6%B6%88%E8%B2%BB%E3%81%AE%E6%B8%9B%E5%B0%91/01_%E3%82%AC%E3%82%BD%E3%83%AA%E3%83%B3%E6%B6%88%E8%B2%BB%E3%81%AF%E3%81%AA%E3%81%9C%E6%B8%9B%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%8B.html)（[GitHub](https://github.com/p72/note-draft/blob/main/%E3%82%AC%E3%82%BD%E3%83%AA%E3%83%B3%E6%B6%88%E8%B2%BB%E3%81%AE%E6%B8%9B%E5%B0%91/01_%E3%82%AC%E3%82%BD%E3%83%AA%E3%83%B3%E6%B6%88%E8%B2%BB%E3%81%AF%E3%81%AA%E3%81%9C%E6%B8%9B%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%8B.md)）（2019→2024年に家計のガソリン購入量は約1割減った。ガソリン車全体の燃料消費の減少 −12.8％は、走行キロ −8.7％と1kmあたり燃料 −4.4％に分かれ、コロナ前と違って走行距離の減少が中心になった。燃費改善はハイブリッド車への乗り換えによる部分が大きい。家計調査の月次データで推計した短期価格弾力性は約 −0.08 で近年さらに縮小しており、価格で説明できる減少は1割弱。先行研究（メタ分析、米国の弾力性縮小、日本のミクロデータ研究）と比較し、補助金の効果が使用量の維持より支払いの軽減にあることを整理。グラフ：`01_chart_fies.png`、`01_chart_mlit.png`、`01_chart_hv.png`、`01_chart_rolling.png`、`01_chart_decomp.png`、コードとデータ：`code/`）
