@@ -81,6 +81,13 @@ D["c2"] = ((d.index >= "2020-04-01") & (d.index <= "2021-05-01")).astype(int)
 D["reb"] = ((d.index >= "2021-04-01") & (d.index <= "2022-05-01")).astype(int)
 rA = ols("dlq", ["dlp", "dly", "covid", "c2", "reb"], D, 13)
 show("A 前年比モデル（全期間）", rA, ["dlp", "dly"])
+# 実質消費支出からガソリン支出を除いた仕様（説明変数に被説明変数の支出が混ざる影響の確認）
+D["dlyx"] = np.log((df.cons - df.gas_yen) / (df.cpi / 100)).diff(12)
+rAx = ols("dlq", ["dlp", "dlyx", "covid", "c2", "reb"], D, 13)
+show("A-x 前年比モデル（消費支出からガソリン支出を除く）", rAx, ["dlp", "dlyx"])
+for name, r in [("含む", rA), ("除く", rAx)]:
+    lo, hi = r.conf_int().loc["dlp"]
+    p(f"  価格弾力性（ガソリン支出を{name}） {r.params.dlp: .4f}  95%区間 [{lo: .3f}, {hi: .3f}]  p={r.pvalues.dlp:.3f}")
 rA2 = ols("dlq", ["dlp", "dly"], D.loc[:"2019-12"], 13)
 show("A' 前年比モデル（2019年まで）", rA2, ["dlp", "dly"])
 D["dlp_up"] = D.dlp.clip(lower=0)
@@ -108,7 +115,8 @@ roll = pd.DataFrame(roll, columns=["end", "elasticity", "se"])
 roll.to_csv(os.path.join(DATA, "rolling.csv"), index=False)
 p("--- D ローリング（10年窓、終了年）")
 for _, r in roll.iterrows():
-    p(f"  {int(r.end)} {r.elasticity: .3f} (SE {r.se:.3f})")
+    lo, hi = r.elasticity - 1.96 * r.se, r.elasticity + 1.96 * r.se
+    p(f"  {int(r.end)} {r.elasticity: .3f} (SE {r.se:.3f})  95%区間 [{lo: .3f}, {hi: .3f}]{'  ゼロを含む' if hi > 0 else ''}")
 
 # ---------------------------------------------------------------- 3. 2019→2024年の要因分解
 A = d[["lq", "lp", "ly"]].groupby(d.index.year).mean()
@@ -125,16 +133,17 @@ p("  実質価格 2024/2019", round((Y.cpi_gas / Y.cpi).loc[2024] / (Y.cpi_gas /
 
 # ---------------------------------------------------------------- 4. 自動車燃料消費量調査（走行キロ×原単位）
 m = pd.read_csv(os.path.join(DATA, "mlit_gasoline_total.csv"), index_col=0)
-f19, f24 = m.loc[2019], m.loc[2024]
-p("--- 自動車燃料消費量調査 ガソリン 2019→2024年度")
-p(f"  燃料 {(f24.fuel_kl / f19.fuel_kl - 1) * 100: .1f}%  走行キロ {(f24.vkt_1000km / f19.vkt_1000km - 1) * 100: .1f}%  "
-  f"L/km {((f24.fuel_kl / f24.vkt_1000km) / (f19.fuel_kl / f19.vkt_1000km) - 1) * 100: .1f}%")
+for a0, b0 in [(2017, 2019), (2019, 2024), (2019, 2025), (2024, 2025)]:
+    fa, fb = m.loc[a0], m.loc[b0]
+    p(f"--- 自動車燃料消費量調査 ガソリン {a0}→{b0}年度")
+    p(f"  燃料 {(fb.fuel_kl / fa.fuel_kl - 1) * 100: .1f}%  走行キロ {(fb.vkt_1000km / fa.vkt_1000km - 1) * 100: .1f}%  "
+      f"L/km {((fb.fuel_kl / fb.vkt_1000km) / (fa.fuel_kl / fa.vkt_1000km) - 1) * 100: .1f}%")
 pp = pd.read_csv(os.path.join(DATA, "mlit_passenger.csv"), header=[0, 1], index_col=0)
 F, K = pp["fuel_million_kl"], pp["vkt_billion_km"]
 sh = K.div(K.sum(axis=1), axis=0)
 u = F / K
 tot = F.sum(axis=1) / K.sum(axis=1)
-for a0, b0 in [(2017, 2019), (2019, 2024)]:
+for a0, b0 in [(2017, 2019), (2019, 2024), (2019, 2025)]:
     mix = ((sh.loc[b0] - sh.loc[a0]) * (u.loc[a0] + u.loc[b0]) / 2).sum()
     within = ((u.loc[b0] - u.loc[a0]) * (sh.loc[a0] + sh.loc[b0]) / 2).sum()
     p(f"  自家用乗用車 L/km {a0}→{b0}: {(tot[b0] / tot[a0] - 1) * 100: .1f}%  構成変化 {mix / tot[a0] * 100: .1f}  車種内 {within / tot[a0] * 100: .1f}")
