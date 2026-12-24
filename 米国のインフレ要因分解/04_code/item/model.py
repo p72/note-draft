@@ -1,5 +1,5 @@
 """日本版インフレ要因分解（Dupor-Hogan 2025, セントルイス連銀WP 2025-007 の方法を応用）
-入力: cpi.pkl, fies.pkl, w.pkl, gas_exp.csv（fetch.py で e-Stat API から取得）, 2020/2025年基準の品目情報一覧
+入力: cpi.pkl, fies.pkl, w.pkl, gas_exp.csv, rice_kg.csv（fetch.py で e-Stat API から取得）, 2020/2025年基準の品目情報一覧
 """
 import numpy as np, pandas as pd, openpyxl, warnings
 from statsmodels.tsa.seasonal import STL
@@ -85,6 +85,7 @@ def load():
     for c,(f,_) in M.items():
         N[c]= fi['150']-g if f=='150-G' else g if f=='G' else sum(fi[x] for x in f.split('+'))
     lp=dp.cumsum().loc['2000-01':,CATS]; lq=np.log(N.where(N>0)).interpolate()-lp.reindex(N.index)
+    kg=pd.read_csv(D+'rice_kg.csv'); lq['0004']=np.log(pd.Series(kg.value.values,index=pd.PeriodIndex(kg.period,freq='M'))).reindex(lq.index)   # 米だけは実質支出ではなく購入重量(kg)を数量に使う
     lp=lp.bfill(); lq=lq.bfill(); return lp,lq,dp,om,official,N
 def sa(s): return s-STL(s,period=12,seasonal=13,robust=True).fit().seasonal
 def prep(lp,lq,end='2026-10'):
