@@ -1,7 +1,8 @@
 """令和9年度（2027年度）予算政府案の影響を2035年度まで延ばして試算する（7月試算 成長戦略実現ケース①の再現経路が土台）.
 
 2027年度の解き方は 08_budget2027.py と同じ（国・地方PBはつなぎ国債分を除いて＋1.1兆円、含めると▲0.8兆円）。
-PB対象経費は財務省の定義（117.36兆円）。うち国債費の残り 0.37兆円（事務取扱費など）は SNA の支出に入れない。
+PB対象経費は財務省の定義（117.36兆円）。うち国債費の残り 0.37兆円は、交付国債分の償還 0.31兆円を SNA の支出に入れず、
+国債事務取扱費等 0.06兆円は7月試算（0.02兆円）との差を政府最終消費（Z_EXPGBOP）に入れる（08_budget2027.py と同じ）。
 2028年度以降に置いた前提（標準 = budget）:
   - 支出: 2027年度にSNAへ入れた国の追加支出 9.3兆円（公需と企業向け補助金に半々、交付税等の増額2.3兆円を含む）と
     就業者負担軽減支援金 0.6兆円は2028年度以降も続き、基準の名目GDPの伸び（物価・賃金並み）で増える。予算上のPB対象経費の増も同じ。
@@ -44,7 +45,8 @@ from spec import build, compile_eq  # noqa: E402
 
 T0, YEARS = 2027, list(range(2027, 2036))
 TARGET = 1173640 / 10                    # 2027年度 国のPB対象経費（財務省の定義、10億円）
-NONSNA = (346657 - 183934 - 159014) / 10  # うち SNA の支出に入れない国債費の残り
+KOFU_BOND = (187073 - 183934) / 10       # 交付国債分の償還（SNA の支出に入れない）
+GB_ADMIN = (159584 - 159014) / 10         # 国債事務取扱費等（政府最終消費、Z_EXPGBOP）
 RESERVE_UNUSED, GIFT, TOKKAI_OUTSIDE = 3500.0, 600.0, 1900.0
 TAX_PRECUT = 997610 / 10 + 1700.0
 ELAST = 1.5
@@ -74,7 +76,8 @@ def run(years, foodcut=True, policy=True, ups=None, food_years=FOOD_YEARS, case=
     st = STATES[case]
     base = st["data"]
     d_exp = TARGET - base["Z_EXPOLICY"][T0]                          # 予算上の増 11.9兆円
-    real0 = d_exp - NONSNA - RESERVE_UNUSED - GIFT + TOKKAI_OUTSIDE  # SNA の実支出 9.3兆円
+    d_admin = GB_ADMIN - base["Z_EXPGBOP"][T0]
+    real0 = d_exp - KOFU_BOND - d_admin - RESERVE_UNUSED - GIFT + TOKKAI_OUTSIDE  # SNA の実支出（公需・補助金）9.3兆円
     af = copy.deepcopy(st["af"])
     af.setdefault("Z_EXPX35E", {})
     data = copy.deepcopy(base)
@@ -99,6 +102,7 @@ def run(years, foodcut=True, policy=True, ups=None, food_years=FOOD_YEARS, case=
         data["Z_ADJEXPX31"][t] = base["Z_ADJEXPX31"][t] + half * cc / (cc + ic)
         data["Z_ADJEXPA1"][t] = base["Z_ADJEXPA1"][t] + half * ic / (cc + ic) / base["Z_IG1$"][t]
         data["M_BSSVCER"][t] = base["M_BSSVCER"][t] - gift
+        data["Z_EXPGBOP"][t] = base["Z_EXPGBOP"][t] + d_admin * sc
         if foodcut and t in food_years:
             data["Z_RTCIV2"][t] = 0.01
         # 国債発行: 使われない予備費と税収の上振れの分だけ減らす（前年度剰余金等 Z_41JYOYO は公債金の式だけに入り、SNA の収支には入らない）。
