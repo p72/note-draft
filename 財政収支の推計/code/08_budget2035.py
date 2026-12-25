@@ -1,10 +1,11 @@
 """令和9年度（2027年度）予算政府案の影響を2035年度まで延ばして試算する（7月試算 成長戦略実現ケース①の再現経路が土台）.
 
-2027年度は budget2027_official.py と同じ（国・地方PB▲0.8兆円になる）。2028年度以降に置いた前提:
+2027年度は 08_budget2027.py と同じ（国・地方PB▲0.8兆円になる）。2028年度以降に置いた前提:
   - 支出: 2027年度にSNAへ入れた国の追加支出 9.3兆円（公需と企業向け補助金に半々）と就業者負担軽減支援金 0.6兆円は
     2028年度以降も続き、基準の名目GDPの伸び（物価・賃金並み）で増える。予算上のPB対象経費の増も同じ。
     予備費の増額分は使わない（その分は国債も発行しない）。新特会のつなぎ国債 1.9兆円は PB の支出にも残高にも入れる。地方の歳出は7月試算のまま。
-  - 食料品の消費税 8%→1% は2027・2028年度の2年間。2029年度に8%へ戻す。
+  - 食料品の消費税 8%→1% は2027・2028年度の2年間。2029年度に8%へ戻す（budget）。
+    恒久化ケース（perm）は1%を2035年度まで続ける。税収の上振れ額と支出は budget と同じ。
   - 税収: 2026年度は8年度補正後の94.1兆円、2027年度は予算の100兆円（減税前101.46、モデルより+9.4兆円）を確定とみなす。
     2028年度以降は、予算案ありで解いたモデルの国の税収（食料品減税なしの経路）の伸び率で伸ばす（上振れ額 = 9.4 × 伸び）。
     上振れは収支に足し、税負担の増加として家計や企業の所得を減らすことはしない。国債発行は上振れ分だけ減り、残高・利払費・金利はモデルが計算する。
@@ -45,7 +46,7 @@ D_EXP = TARGET - base["Z_EXPOLICY"][T0]                       # 予算上の増 
 REAL0 = D_EXP - RESERVE_UNUSED - GIFT + TOKKAI_OUTSIDE        # SNA の実支出 9.3兆円
 
 
-def run(years, foodcut=True, policy=True, ups=None):
+def run(years, foodcut=True, policy=True, ups=None, food_years=FOOD_YEARS):
     af = copy.deepcopy(st["af"])
     af.setdefault("Z_EXPX35E", {})
     data = copy.deepcopy(base)
@@ -63,7 +64,7 @@ def run(years, foodcut=True, policy=True, ups=None):
         data["Z_ADJEXPX31"][t] = base["Z_ADJEXPX31"][t] + half * cc / (cc + ic)
         data["Z_ADJEXPA1"][t] = base["Z_ADJEXPA1"][t] + half * ic / (cc + ic) / base["Z_IG1$"][t]
         data["M_BSSVCER"][t] = base["M_BSSVCER"][t] - gift
-        if foodcut and t in FOOD_YEARS:
+        if foodcut and t in food_years:
             data["Z_RTCIV2"][t] = 0.01
         # 国債発行: 使われない予備費と税収の上振れの分だけ減らし、新特会のつなぎ国債の分を足す（前年度剰余金等 Z_41JYOYO は公債金の式だけに入り、SNA の収支には入らない）
         data["Z_41JYOYO"][t] = base["Z_41JYOYO"][t] - (RESERVE_UNUSED - TOKKAI_OUTSIDE) * sc - (ups[t] if ups else 0.0)
@@ -95,7 +96,10 @@ err = max(abs(chk["M_PBGAGDPV"][t] - base["M_PBGAGDPV"][t]) + abs(chk["Z_DEBTAGD
 print(f"確認（政策なしで解き直し、基準との差の最大）: {err:.4f}")
 U0 = TAX_PRECUT - d0["Z_REV1"][T0]
 UPS = {t: U0 * d0["Z_REV1"][t] / d0["Z_REV1"][T0] for t in YEARS}
-d1 = run(YEARS, ups=UPS)
+with ProcessPoolExecutor(2, mp_context=get_context("fork")) as ex:
+    f1 = ex.submit(run, YEARS, ups=UPS)
+    f2 = ex.submit(run, YEARS, ups=UPS, food_years=set(YEARS))      # 食料品の消費税1%を2035年度まで続ける
+    d1, d2 = f1.result(), f2.result()
 print(f"税収の上振れ 2027年度 {U0/1000:+.2f}兆円")
 
 rows = []
@@ -113,15 +117,16 @@ def rec(scen, d, ups):
                      "pb_v": pb, "pb": pb / gdpv * 1e5, "fb_v": fb, "fb": fb / gdpv * 1e5,
                      "debt": d["Z_DEBTAGDP"][t], "tax_nat": (d["Z_REV1"][t] + U) / 1000,
                      "upside": U / 1000, "intr": d["Z_PINTBON"][t] / 1000,
-                     "exp_policy": d["Z_EXPOLICY"][t] / 1000, "food": t in FOOD_YEARS and scen != "base"})
+                     "exp_policy": d["Z_EXPOLICY"][t] / 1000, "food": scen != "base" and t >= T0 and (scen == "perm" or t in FOOD_YEARS)})
 
 
 rec("base", base, lambda t: 0.0)
 rec("budget", d1, lambda t: UPS[t])
+rec("perm", d2, lambda t: UPS[t])
 df = pd.DataFrame(rows)
 df.to_csv(out, index=False)
 b = df[df.scen == "base"].set_index("year")
-for s in ("budget",):
+for s in ("budget", "perm"):
     x = df[df.scen == s].set_index("year")
     for t in YEARS:
         print(f"{s:8s}{t}: PB {x.pb_v[t]:+6.1f}兆（{x.pb[t]:+.2f}%｜基準 {b.pb[t]:+.2f}%） 財政収支 {x.fb[t]:+.2f}%（{b.fb[t]:+.2f}） "
