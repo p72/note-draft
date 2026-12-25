@@ -46,9 +46,12 @@ fig.savefig(OUT / "08_chart_budget2027.png", facecolor="white")
 
 # ---- 図2 ----
 df = pd.read_csv(SRC)
-LINES = [("base", "7月試算（予算案の前）", GRAY, (0, (2, 1.5))), ("budget15", "税収が強いケース（弾性値1.5、減税は2年）", GREEN, "-"),
-         ("perm", "控えめなケース（減税を続ける）", BLUE, "-"), ("budget", "控えめなケース（減税は2年）", ORANGE, "-")]
-fig, axs = plt.subplots(1, 2, figsize=(11, 5.4), dpi=200, facecolor="white")
+# 色＝税収の置き方、実線＝減税は2年で終了、破線＝減税を続ける
+DASH, DOT = (0, (5, 2)), (0, (1, 1.3))
+LINES = [("budget15", "税収が強い（弾性値1.5）、減税は2年で終了", GREEN, "-"), ("perm15", "税収が強い（弾性値1.5）、減税を続ける", GREEN, DASH),
+         ("budget", "控えめ（弾性値ほぼ1.0）、減税は2年で終了", ORANGE, "-"), ("perm", "控えめ（弾性値ほぼ1.0）、減税を続ける", ORANGE, DASH),
+         ("base", "7月試算（予算案の前）", GRAY, DOT)]
+fig, axs = plt.subplots(1, 2, figsize=(11, 5.6), dpi=200, facecolor="white")
 for ax, col, title, nd, off in [(axs[0], "pb", "基礎的財政収支（PB）", 1, {}), (axs[1], "debt", "借金の残高（公債等残高）", 0, {"base": 0.6, "perm": -0.6})]:
     for s, lab, c, ls in LINES:
         y = df[df.scen == s].set_index("year")[col]
@@ -68,7 +71,7 @@ axs[1].set_yticks(range(165, 190, 5))
 axs[0].axhline(0, color=MUTED, lw=1)
 axs[0].text(2030.0, 0.04, "↑黒字", fontsize=9, color=MUTED, va="bottom")
 h, lab = axs[0].get_legend_handles_labels()
-fig.legend(h, lab, loc="upper left", bbox_to_anchor=(0.015, 0.94), ncol=2, frameon=False, fontsize=10)
+fig.legend(h, lab, loc="upper left", bbox_to_anchor=(0.015, 0.94), ncol=3, frameon=False, fontsize=9)
 fig.suptitle("国と地方の財政はどうなるか（年度）", x=0.02, ha="left", fontsize=14, color=INK)
 fig.text(0.02, 0.015, "資料：内閣府「経済財政モデル」のPython再現による試算（内閣府・財務省の試算ではない）。7月試算は内閣府「中長期の経済財政に関する試算」（2026年7月）の再現。\n"
          "復旧・復興、GX、AI・半導体、つなぎ国債の経費と財源を除く。", fontsize=8.5, color=MUTED, linespacing=1.4)
