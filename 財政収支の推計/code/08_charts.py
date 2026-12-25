@@ -17,7 +17,7 @@ SRC, OUT = sys.argv[1], Path(sys.argv[2])
 HAVE = {f.name for f in fm.fontManager.ttflist}
 plt.rcParams["font.family"] = [f for f in ["Noto Sans JP", "Noto Sans CJK JP", "IPAPGothic", "IPAGothic"] if f in HAVE]
 INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e4e3df"
-BLUE, ORANGE, GRAY = "#2a78d6", "#eb6834", "#8a8986"
+BLUE, ORANGE, GREEN, GRAY = "#2a78d6", "#eb6834", "#1baf7a", "#8a8986"
 
 # ---- 図1 ----
 SPEND = [("「強く豊かな日本」投資枠", 79080), ("地方に配るお金（交付税など）", 49118), ("防衛", 43537), ("予備費", 35000),
@@ -46,9 +46,9 @@ fig.savefig(OUT / "08_chart_budget2027.png", facecolor="white")
 
 # ---- 図2 ----
 df = pd.read_csv(SRC)
-LINES = [("base", "7月試算（予算案の前）", GRAY, (0, (2, 1.5))), ("perm", "予算案（食料品の減税を続けた場合）", BLUE, "-"),
-         ("budget", "予算案（食料品の減税は2年で終了）", ORANGE, "-")]
-fig, axs = plt.subplots(1, 2, figsize=(11, 5), dpi=200, facecolor="white")
+LINES = [("base", "7月試算（予算案の前）", GRAY, (0, (2, 1.5))), ("budget15", "税収が強いケース（弾性値1.5、減税は2年）", GREEN, "-"),
+         ("perm", "控えめなケース（減税を続ける）", BLUE, "-"), ("budget", "控えめなケース（減税は2年）", ORANGE, "-")]
+fig, axs = plt.subplots(1, 2, figsize=(11, 5.4), dpi=200, facecolor="white")
 for ax, col, title, nd, off in [(axs[0], "pb", "基礎的財政収支（PB）", 1, {}), (axs[1], "debt", "借金の残高（公債等残高）", 0, {"base": 0.6, "perm": -0.6})]:
     for s, lab, c, ls in LINES:
         y = df[df.scen == s].set_index("year")[col]
@@ -64,13 +64,13 @@ for ax, col, title, nd, off in [(axs[0], "pb", "基礎的財政収支（PB）", 
         ax.spines[s].set_visible(False)
     for s in ("left", "bottom"):
         ax.spines[s].set_color(MUTED)
-axs[1].set_yticks(range(170, 190, 5))
+axs[1].set_yticks(range(165, 190, 5))
 axs[0].axhline(0, color=MUTED, lw=1)
-axs[0].text(2030.0, 0.03, "↑黒字", fontsize=9, color=MUTED, va="bottom")
+axs[0].text(2030.0, 0.04, "↑黒字", fontsize=9, color=MUTED, va="bottom")
 h, lab = axs[0].get_legend_handles_labels()
-fig.legend(h, lab, loc="upper left", bbox_to_anchor=(0.015, 0.93), ncol=3, frameon=False, fontsize=10)
+fig.legend(h, lab, loc="upper left", bbox_to_anchor=(0.015, 0.94), ncol=2, frameon=False, fontsize=10)
 fig.suptitle("国と地方の財政はどうなるか（年度）", x=0.02, ha="left", fontsize=14, color=INK)
 fig.text(0.02, 0.015, "資料：内閣府「経済財政モデル」のPython再現による試算（内閣府・財務省の試算ではない）。7月試算は内閣府「中長期の経済財政に関する試算」（2026年7月）の再現。\n"
          "復旧・復興、GX、AI・半導体、つなぎ国債の経費と財源を除く。", fontsize=8.5, color=MUTED, linespacing=1.4)
-fig.tight_layout(rect=(0, 0.075, 1, 0.89))
+fig.tight_layout(rect=(0, 0.075, 1, 0.85))
 fig.savefig(OUT / "08_chart_budget2035.png", facecolor="white")

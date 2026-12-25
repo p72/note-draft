@@ -8,6 +8,9 @@
     恒久化ケース（perm）は1%を2035年度まで続ける。税収の上振れ額と支出は budget と同じ。
   - 税収: 2026年度は8年度補正後の94.1兆円、2027年度は予算の100兆円（減税前101.46、モデルより+9.4兆円）を確定とみなす。
     2028年度以降は、予算案ありで解いたモデルの国の税収（食料品減税なしの経路）の伸び率で伸ばす（上振れ額 = 9.4 × 伸び）。
+    弾性値1.5のケース（budget15・perm15）は、2028年度以降の国の税収（食料品減税なし）が名目GDP成長率（同じ経路）の1.5倍で伸びると置く。
+    1.5 は、財務省が国会で答えた税収弾性値（2026-04-10 衆院財務金融委員会）の、バブル崩壊前 1.3 と直近10年 1.7 の中間。政府の想定ではない（後年度影響試算は 1.2）。
+    地方税は、国の税収と違って弾性値を変えない（7月試算の再現のモデルのまま）。
     上振れは収支に足し、税負担の増加として家計や企業の所得を減らすことはしない。国債発行は上振れ分だけ減り、残高・利払費・金利はモデルが計算する。
   - 2026年度は税収の上振れ（+10.4兆円）を補正予算（14.1兆円）でほぼ使ったとみなし、7月試算のまま。
   - PB・財政収支は GX・AI半導体・復旧復興・つなぎ国債の経費を除くベース（7月試算と同じ考え方）。
@@ -35,6 +38,7 @@ T0, YEARS = 2027, list(range(2027, 2036))
 TARGET = 1516587 / 10 - 346657 / 10      # 2027年度 国のPB対象経費（10億円）
 RESERVE_UNUSED, GIFT, TOKKAI_OUTSIDE = 3500.0, 600.0, 1900.0
 TAX_PRECUT = 997610 / 10 + 1700.0
+ELAST = 1.5
 FOOD_YEARS = {2027, 2028}
 
 m = build("calibrated", "port")
@@ -97,10 +101,15 @@ err = max(abs(chk["M_PBGAGDPV"][t] - base["M_PBGAGDPV"][t]) + abs(chk["Z_DEBTAGD
 print(f"確認（政策なしで解き直し、基準との差の最大）: {err:.4f}")
 U0 = TAX_PRECUT - d0["Z_REV1"][T0]
 UPS = {t: U0 * d0["Z_REV1"][t] / d0["Z_REV1"][T0] for t in YEARS}
-with ProcessPoolExecutor(2, mp_context=get_context("fork")) as ex:
-    f1 = ex.submit(run, YEARS, ups=UPS)
-    f2 = ex.submit(run, YEARS, ups=UPS, food_years=set(YEARS))      # 食料品の消費税1%を2035年度まで続ける
-    d1, d2 = f1.result(), f2.result()
+R15 = {T0: TAX_PRECUT}             # 弾性値1.5: 国の税収（食料品減税なし）
+for t in YEARS[1:]:
+    R15[t] = R15[t - 1] * (1 + ELAST * (d0["M_GDPV"][t] / d0["M_GDPV"][t - 1] - 1))
+UPS15 = {t: R15[t] - d0["Z_REV1"][t] for t in YEARS}
+with ProcessPoolExecutor(4, mp_context=get_context("fork")) as ex:
+    # perm は食料品の消費税1%を2035年度まで続ける
+    fs = {k: ex.submit(run, YEARS, ups=u, food_years=f) for k, u, f in [
+        ("budget", UPS, FOOD_YEARS), ("perm", UPS, set(YEARS)), ("budget15", UPS15, FOOD_YEARS), ("perm15", UPS15, set(YEARS))]}
+    sol = {k: f.result() for k, f in fs.items()}
 print(f"税収の上振れ 2027年度 {U0/1000:+.2f}兆円")
 
 rows = []
@@ -120,16 +129,16 @@ def rec(scen, d, ups):
                      "pb_v": pb, "pb": pb / gdpv * 1e5, "fb_v": fb, "fb": fb / gdpv * 1e5,
                      "debt": d["Z_DEBTAGDP"][t], "tax_nat": (d["Z_REV1"][t] + U) / 1000,
                      "upside": U / 1000, "intr": d["Z_PINTBON"][t] / 1000,
-                     "exp_policy": d["Z_EXPOLICY"][t] / 1000, "food": scen != "base" and t >= T0 and (scen == "perm" or t in FOOD_YEARS)})
+                     "exp_policy": d["Z_EXPOLICY"][t] / 1000, "food": scen != "base" and t >= T0 and (scen.startswith("perm") or t in FOOD_YEARS)})
 
 
 rec("base", base, lambda t: 0.0)
-rec("budget", d1, lambda t: UPS[t])
-rec("perm", d2, lambda t: UPS[t])
+for k, d in sol.items():
+    rec(k, d, (UPS15 if k.endswith("15") else UPS).__getitem__)
 df = pd.DataFrame(rows)
 df.to_csv(out, index=False)
 b = df[df.scen == "base"].set_index("year")
-for s in ("budget", "perm"):
+for s in sol:
     x = df[df.scen == s].set_index("year")
     for t in YEARS:
         print(f"{s:8s}{t}: PB {x.pb_v[t]:+6.1f}兆（{x.pb[t]:+.2f}%｜基準 {b.pb[t]:+.2f}%） 財政収支 {x.fb[t]:+.2f}%（{b.fb[t]:+.2f}） "
