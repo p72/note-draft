@@ -94,3 +94,5 @@ for n, f in [("国・地方のPB", pb), ("国のPB", lambda d: g(d, "M_PBC")), (
 print(f"名目GDP {g(base,'M_GDPV'):.1f} → {g(d0,'M_GDPV'):.1f} → {gdp:.1f}  実質GDP {(d0['M_GDP'][T]/base['M_GDP'][T]-1)*100:+.2f}% → {(d1['M_GDP'][T]/base['M_GDP'][T]-1)*100:+.2f}%")
 print(f"消費者物価 {(d1['M_CPIG'][T]/base['M_CPIG'][T]-1)*100:+.2f}%  国の税収（モデル、減税後）{g(d1,'Z_REV1'):.1f}  消費税（国・地方、モデル）{g(base,'Z_TCIVR'):.1f}→{g(d1,'Z_TCIVR'):.1f}")
 print(f"最終: 国・地方PB {pb(d1)+up:+.1f}（{(pb(d1)+up)/gdp*100:+.2f}%）  財政収支 {g(d1,'M_BGGV')+up:+.1f}（{(g(d1,'M_BGGV')+up)/gdp*100:+.2f}%）")
+X = TOKKAI_OUTSIDE / 1000     # つなぎ国債で賄う経費。骨太の方針2026（脚注117）はPB等の指標から除くとしている
+print(f"つなぎ国債の経費を除く: 国・地方PB {pb(d1)+up+X:+.1f}（{(pb(d1)+up+X)/gdp*100:+.2f}%）  財政収支 {g(d1,'M_BGGV')+up+X:+.1f}（{(g(d1,'M_BGGV')+up+X)/gdp*100:+.2f}%）")
