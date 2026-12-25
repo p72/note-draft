@@ -1,20 +1,28 @@
 """令和9年度（2027年度）予算政府案の影響を2035年度まで延ばして試算する（7月試算 成長戦略実現ケース①の再現経路が土台）.
 
-2027年度の解き方は 08_budget2027.py と同じ（国・地方PBはつなぎ国債分を除いて＋1.1兆円、含めると▲0.8兆円）。2028年度以降に置いた前提:
-  - 支出: 2027年度にSNAへ入れた国の追加支出 9.3兆円（公需と企業向け補助金に半々）と就業者負担軽減支援金 0.6兆円は
-    2028年度以降も続き、基準の名目GDPの伸び（物価・賃金並み）で増える。予算上のPB対象経費の増も同じ。
-    予備費の増額分は使わない（その分は国債も発行しない）。新特会のつなぎ国債で賄う 1.9兆円は需要（GDP）には入れるが、骨太の方針2026 の脚注117に従い PB・財政収支・残高からは除く。地方の歳出は7月試算のまま。
-  - 食料品の消費税 8%→1% は2027・2028年度の2年間。2029年度に8%へ戻す（budget）。
-    恒久化ケース（perm）は1%を2035年度まで続ける。税収の上振れ額と支出は budget と同じ。
-  - 税収: 2026年度は8年度補正後の94.1兆円、2027年度は予算の100兆円（減税前101.46、モデルより+9.4兆円）を確定とみなす。
-    2028年度以降は、予算案ありで解いたモデルの国の税収（食料品減税なしの経路）の伸び率で伸ばす（上振れ額 = 9.4 × 伸び）。
-    弾性値1.5のケース（budget15・perm15）は、2028年度以降の国の税収（食料品減税なし）が名目GDP成長率（同じ経路）の1.5倍で伸びると置く。
-    1.5 は、財務省が国会で答えた税収弾性値（2026-04-10 衆院財務金融委員会）の、バブル崩壊前 1.3 と直近10年 1.7 の中間。政府の想定ではない（後年度影響試算は 1.2）。
-    地方税は、国の税収と違って弾性値を変えない（7月試算の再現のモデルのまま）。
-    上振れは収支に足し、税負担の増加として家計や企業の所得を減らすことはしない。国債発行は上振れ分だけ減り、残高・利払費・金利はモデルが計算する。
-  - 2026年度は税収の上振れ（+10.4兆円）を補正予算（14.1兆円）でほぼ使ったとみなし、7月試算のまま。
-  - PB・財政収支は GX・AI半導体・復旧復興・つなぎ国債の経費を除くベース（7月試算と同じ考え方）。
-使い方: python budget2035.py <repo> <出力csv>
+2027年度の解き方は 08_budget2027.py と同じ（国・地方PBはつなぎ国債分を除いて＋1.1兆円、含めると▲0.8兆円）。
+PB対象経費は財務省の定義（117.36兆円）。うち国債費の残り 0.37兆円（事務取扱費など）は SNA の支出に入れない。
+2028年度以降に置いた前提（標準 = budget）:
+  - 支出: 2027年度にSNAへ入れた国の追加支出 9.3兆円（公需と企業向け補助金に半々、交付税等の増額2.3兆円を含む）と
+    就業者負担軽減支援金 0.6兆円は2028年度以降も続き、基準の名目GDPの伸び（物価・賃金並み）で増える。予算上のPB対象経費の増も同じ。
+    予備費の増額分は使わない（その分は国債も発行しない）。地方の歳出は7月試算のまま。
+  - 新特会のつなぎ国債（危機管理投資・成長投資促進債）で賄う 1.9兆円は需要（GDP）には入れ、骨太の方針2026 の脚注117に従い
+    PB・財政収支・残高からは除く。財務省の国債発行計画では発行は2031年度まで。標準は2032年度以降も同じ扱いを続ける（仮定）。
+  - 食料品の消費税 8%→1% は2027・2028年度の2年間（budget）。恒久化（perm）は2035年度まで1%。
+  - 税収: 2026年度は7月試算のまま（上振れ+10.4兆円は8年度2次補正14.1兆円でほぼ使ったとみなす）。2027年度は予算の水準
+    （減税前101.46兆円、モデルより+9.4兆円）を確定とみなす。2028年度以降は、予算案ありで解いたモデルの国の税収（食料品減税なし）
+    の伸び率で伸ばす（上振れ額 = 9.4 × 伸び）。弾性値ケース（*15・*12）は、国の税収（食料品減税なし）が名目GDP成長率の1.5倍・1.2倍で伸びる。
+    地方税は弾性値を変えない。上振れは収支に足し、税負担の増加として家計や企業の所得を減らすことはしない（#57 の限界）。
+    国債発行は上振れ分だけ減り、残高・利払費・金利はモデルが計算する。
+感応度ケース（いずれも減税2年・控えめな税収）:
+  - t_normal: つなぎ国債の事業を2032年度以降も続け、通常の国債で賄う（PB・財政収支・残高に入れる）
+  - t_end:    つなぎ国債の事業は2031年度で終わる（2032年度以降は需要からも外す）
+  - shien:    就業者負担軽減支援金を2029年度から本格導入。所要額は仮に2.7兆円（内閣官房「2兆円台後半」）とし、以後は名目GDP並みに伸ばす。
+              増えた分（約2.1兆円）は国債で賄い、追加の財源は置かない
+  - strict:   t_normal ＋ shien
+使い方: python 08_budget2035.py <経済財政モデルの repo> <出力csv>
+  事前に repo で python src/fetch_paper.py → python src/parse_equations.py を実行し、7月試算の再現の
+  output/parts/proj_state_2607_s1.pkl を置く。4コアで約4分。
 """
 import copy
 import os
@@ -35,7 +43,8 @@ from solver import Solver  # noqa: E402
 from spec import build, compile_eq  # noqa: E402
 
 T0, YEARS = 2027, list(range(2027, 2036))
-TARGET = 1516587 / 10 - 346657 / 10      # 2027年度 国のPB対象経費（10億円）
+TARGET = 1173640 / 10                    # 2027年度 国のPB対象経費（財務省の定義、10億円）
+NONSNA = (346657 - 183934 - 159014) / 10  # うち SNA の支出に入れない国債費の残り
 RESERVE_UNUSED, GIFT, TOKKAI_OUTSIDE = 3500.0, 600.0, 1900.0
 TAX_PRECUT = 997610 / 10 + 1700.0
 ELAST = 1.5
@@ -44,20 +53,42 @@ FOOD_YEARS = {2027, 2028}
 m = build("calibrated", "port")
 m.eqs.append(compile_eq("Z_EXPX35E", "Z_EXPX35E=Z_EXPX35+Z_ADJEXPX35E"))
 m.meta["Z_EXPX35E"] = {"label": "（追加）", "block": "fiscal", "estimated": False}
-st = pickle.loads(Q.state_path("s1").read_bytes())
-base = st["data"]
-D_EXP = TARGET - base["Z_EXPOLICY"][T0]                       # 予算上の増 11.5兆円
-REAL0 = D_EXP - RESERVE_UNUSED - GIFT + TOKKAI_OUTSIDE        # SNA の実支出 9.3兆円
+STATES = {c: pickle.loads(Q.state_path(c).read_bytes()) for c in ("s1",)}
+TSUNAGI_LAST = 2031
+SHIEN_FULL, SHIEN_T = 2700.0, 2029
 
 
-def run(years, foodcut=True, policy=True, ups=None, food_years=FOOD_YEARS):
+def gift_at(t, base, shien):
+    """就業者負担軽減支援金（10億円）。2027年度0.6兆円を名目GDP並みに伸ばし、shien なら2029年度から2.7兆円（以後名目GDP並み）."""
+    if shien and t >= SHIEN_T:
+        return SHIEN_FULL * base["M_GDPV"][t] / base["M_GDPV"][SHIEN_T]
+    return GIFT * base["M_GDPV"][t] / base["M_GDPV"][T0]
+
+
+def tsunagi_excluded(t, tsunagi):
+    """その年のつなぎ国債の経費を PB・財政収支・残高から除くか."""
+    return tsunagi == "keep" or t <= TSUNAGI_LAST
+
+
+def run(years, foodcut=True, policy=True, ups=None, food_years=FOOD_YEARS, case="s1", tsunagi="keep", shien=False):
+    st = STATES[case]
+    base = st["data"]
+    d_exp = TARGET - base["Z_EXPOLICY"][T0]                          # 予算上の増 11.9兆円
+    real0 = d_exp - NONSNA - RESERVE_UNUSED - GIFT + TOKKAI_OUTSIDE  # SNA の実支出 9.3兆円
     af = copy.deepcopy(st["af"])
     af.setdefault("Z_EXPX35E", {})
     data = copy.deepcopy(base)
     s = Solver(m, data, af)
     for t in years:
         sc = base["M_GDPV"][t] / base["M_GDPV"][T0] if policy else 0.0
-        half, gift, target = REAL0 * sc / 2, GIFT * sc, base["Z_EXPOLICY"][t] + D_EXP * sc
+        tk = TOKKAI_OUTSIDE * sc
+        real = real0 * sc - (tk if tsunagi == "end" and t > TSUNAGI_LAST else 0.0)
+        gift = gift_at(t, base, shien) if policy else 0.0
+        half = real / 2
+        # 予算上のPB対象経費: 支援金の増額と、通常の国債に切り替えたつなぎ国債の経費は一般会計に乗る
+        target = base["Z_EXPOLICY"][t] + d_exp * sc + (gift - GIFT * sc)
+        if tsunagi == "normal" and t > TSUNAGI_LAST:
+            target += tk
         data["M_ADJCTRPC"][t] = base["M_ADJCTRPC"][t] - half
         af["M_UCC"][t] = st["af"]["M_UCC"][t] - base["M_UCC"][t] * half / base["M_IFPV"][t]
         pcg, pig = base["M_PCG"][t], base["M_PIG"][t]
@@ -89,59 +120,79 @@ def run(years, foodcut=True, policy=True, ups=None, food_years=FOOD_YEARS):
             c += gap_e
             ce += gap_s - gap_e
         else:
-            print(f"  {t}: 収束せず c={gap_c:.1f} i={gap_i:.1f} e={gap_e:.1f} s={gap_s:.1f}", flush=True)
+            print(f"  {case} {t}: 収束せず c={gap_c:.1f} i={gap_i:.1f} e={gap_e:.1f} s={gap_s:.1f}", flush=True)
     return data
 
 
-with ProcessPoolExecutor(2, mp_context=get_context("fork")) as ex:
-    f_chk = ex.submit(run, YEARS, False, False)
-    d0 = ex.submit(run, YEARS, False).result()
-    chk = f_chk.result()
-err = max(abs(chk["M_PBGAGDPV"][t] - base["M_PBGAGDPV"][t]) + abs(chk["Z_DEBTAGDP"][t] - base["Z_DEBTAGDP"][t]) for t in YEARS)
-print(f"確認（政策なしで解き直し、基準との差の最大）: {err:.4f}")
-U0 = TAX_PRECUT - d0["Z_REV1"][T0]
-UPS = {t: U0 * d0["Z_REV1"][t] / d0["Z_REV1"][T0] for t in YEARS}
-R15 = {T0: TAX_PRECUT}             # 弾性値1.5: 国の税収（食料品減税なし）
-for t in YEARS[1:]:
-    R15[t] = R15[t - 1] * (1 + ELAST * (d0["M_GDPV"][t] / d0["M_GDPV"][t - 1] - 1))
-UPS15 = {t: R15[t] - d0["Z_REV1"][t] for t in YEARS}
+def upsides(d0, elast=None):
+    """2027年度の上振れ（予算の減税前税収 − モデル）を、モデルの伸び率か、名目GDP成長率×弾性値で伸ばす."""
+    u0 = TAX_PRECUT - d0["Z_REV1"][T0]
+    if elast is None:
+        return {t: u0 * d0["Z_REV1"][t] / d0["Z_REV1"][T0] for t in YEARS}
+    r = {T0: TAX_PRECUT}
+    for t in YEARS[1:]:
+        r[t] = r[t - 1] * (1 + elast * (d0["M_GDPV"][t] / d0["M_GDPV"][t - 1] - 1))
+    return {t: r[t] - d0["Z_REV1"][t] for t in YEARS}
+
+
+ALL = set(YEARS)
+# 名前: (土台, 弾性値, 食料品1%の年, つなぎ国債, 支援金の本格導入)
+SCEN = {"budget": ("s1", None, FOOD_YEARS, "keep", False), "perm": ("s1", None, ALL, "keep", False),
+        "budget15": ("s1", 1.5, FOOD_YEARS, "keep", False), "perm15": ("s1", 1.5, ALL, "keep", False),
+        "budget12": ("s1", 1.2, FOOD_YEARS, "keep", False),
+        "t_normal": ("s1", None, FOOD_YEARS, "normal", False), "t_end": ("s1", None, FOOD_YEARS, "end", False),
+        "shien": ("s1", None, FOOD_YEARS, "keep", True), "strict": ("s1", None, FOOD_YEARS, "normal", True)}
+
 with ProcessPoolExecutor(4, mp_context=get_context("fork")) as ex:
-    # perm は食料品の消費税1%を2035年度まで続ける
-    fs = {k: ex.submit(run, YEARS, ups=u, food_years=f) for k, u, f in [
-        ("budget", UPS, FOOD_YEARS), ("perm", UPS, set(YEARS)), ("budget15", UPS15, FOOD_YEARS), ("perm15", UPS15, set(YEARS))]}
+    chk = {c: ex.submit(run, YEARS, False, False, case=c) for c in STATES}
+    d0f = {c: ex.submit(run, YEARS, False, case=c) for c in STATES}
+    chk = {c: f.result() for c, f in chk.items()}
+    D0 = {c: f.result() for c, f in d0f.items()}
+for c in STATES:
+    b = STATES[c]["data"]
+    err = max(abs(chk[c]["M_PBGAGDPV"][t] - b["M_PBGAGDPV"][t]) + abs(chk[c]["Z_DEBTAGDP"][t] - b["Z_DEBTAGDP"][t]) for t in YEARS)
+    print(f"確認（{c}、政策なしで解き直し、基準との差の最大）: {err:.4f}")
+UPS = {k: upsides(D0[v[0]], v[1]) for k, v in SCEN.items()}
+with ProcessPoolExecutor(4, mp_context=get_context("fork")) as ex:
+    fs = {k: ex.submit(run, YEARS, ups=UPS[k], food_years=f, case=c, tsunagi=ts, shien=sh)
+          for k, (c, _, f, ts, sh) in SCEN.items()}
     sol = {k: f.result() for k, f in fs.items()}
-print(f"税収の上振れ 2027年度 {U0/1000:+.2f}兆円")
+print(f"税収の上振れ 2027年度 {UPS['budget'][T0]/1000:+.2f}兆円")
 
 rows = []
 
 
-def rec(scen, d, ups):
+def rec(scen, d, case, ups, food, tsunagi="keep", shien=False, policy=True):
+    base = STATES[case]["data"]
     for t in [2026] + YEARS:
         g = lambda v: (d[v][t] / d[v][t - 1] - 1) * 100  # noqa: E731
-        U = ups(t) if t >= T0 else 0.0
+        U = ups[t] if policy and t >= T0 else 0.0
         gdpv = d["M_GDPV"][t]
         # つなぎ国債で賄う経費は、需要には効くが、PB・財政収支からは除く（骨太の方針2026 脚注117）
-        X = TOKKAI_OUTSIDE * base["M_GDPV"][t] / base["M_GDPV"][T0] if scen != "base" and t >= T0 else 0.0
+        X = TOKKAI_OUTSIDE * base["M_GDPV"][t] / base["M_GDPV"][T0] if policy and t >= T0 and tsunagi_excluded(t, tsunagi) else 0.0
         pb = (d["M_PBC"][t] + d["M_PBL"][t] + U + X) / 1000
         fb = (d["M_BGGV"][t] + U + X) / 1000
-        rows.append({"scen": scen, "year": t, "rgdp": d["M_GDP"][t] / 1000, "rgdp_g": g("M_GDP"), "ngdp": gdpv / 1000,
+        rows.append({"scen": scen, "case": case, "year": t, "rgdp": d["M_GDP"][t] / 1000, "rgdp_g": g("M_GDP"), "ngdp": gdpv / 1000,
                      "ngdp_g": g("M_GDPV"), "cpi_g": g("M_CPIG"), "rgb": d["M_RGB"][t], "rw": d["M_W"][t] / d["M_CPIG"][t],
                      "pb_v": pb, "pb": pb / gdpv * 1e5, "fb_v": fb, "fb": fb / gdpv * 1e5,
                      "debt": d["Z_DEBTAGDP"][t], "tax_nat": (d["Z_REV1"][t] + U) / 1000,
-                     "upside": U / 1000, "intr": d["Z_PINTBON"][t] / 1000,
-                     "exp_policy": d["Z_EXPOLICY"][t] / 1000, "food": scen != "base" and t >= T0 and (scen.startswith("perm") or t in FOOD_YEARS)})
+                     "tax_model": d["Z_REV1"][t] / 1000, "upside": U / 1000, "tsunagi_excl": X / 1000,
+                     "gift": (gift_at(t, base, shien) if policy and t >= T0 else 0.0) / 1000,
+                     "intr": d["Z_PINTBON"][t] / 1000, "exp_policy": d["Z_EXPOLICY"][t] / 1000,
+                     "food": policy and t >= T0 and t in food})
 
 
-rec("base", base, lambda t: 0.0)
+rec("base", STATES["s1"]["data"], "s1", None, set(), policy=False)
 for k, d in sol.items():
-    rec(k, d, (UPS15 if k.endswith("15") else UPS).__getitem__)
+    c, _, f, ts, sh = SCEN[k]
+    rec(k, d, c, UPS[k], f, ts, sh)
 df = pd.DataFrame(rows)
 df.to_csv(out, index=False)
-b = df[df.scen == "base"].set_index("year")
-for s in sol:
-    x = df[df.scen == s].set_index("year")
-    for t in YEARS:
-        print(f"{s:8s}{t}: PB {x.pb_v[t]:+6.1f}兆（{x.pb[t]:+.2f}%｜基準 {b.pb[t]:+.2f}%） 財政収支 {x.fb[t]:+.2f}%（{b.fb[t]:+.2f}） "
-              f"残高 {x.debt[t]:.1f}%（{b.debt[t]:.1f}） 実質GDP {(x.rgdp[t]/b.rgdp[t]-1)*100:+.2f}% CPI {x.cpi_g[t]:.2f}（{b.cpi_g[t]:.2f}）"
-              f" 金利 {x.rgb[t]:.2f}（{b.rgb[t]:.2f}） 税収 {x.tax_nat[t]:.1f}（{b.tax_nat[t]:.1f}）", flush=True)
+for k in sol:
+    b = df[df.scen == "base"].set_index("year")
+    x = df[df.scen == k].set_index("year")
+    for t in [2027, 2028, 2029, 2031, 2032, 2035]:
+        print(f"{k:13s}{t}: PB {x.pb_v[t]:+6.1f}兆（{x.pb[t]:+.2f}%｜基準 {b.pb[t]:+.2f}%） 財政収支 {x.fb[t]:+.2f}%（{b.fb[t]:+.2f}） "
+              f"残高 {x.debt[t]:.1f}%（{b.debt[t]:.1f}） 実質GDP {(x.rgdp[t]/b.rgdp[t]-1)*100:+.2f}%"
+              f" 金利 {x.rgb[t]:.2f}（{b.rgb[t]:.2f}） 税収 {x.tax_nat[t]:.1f}（{b.tax_nat[t]:.1f}）＝モデル {x.tax_model[t]:.1f}＋上乗せ {x.upside[t]:.1f}", flush=True)
 print(out)
