@@ -15,6 +15,13 @@ from bonds import real_ytm
 BASE = Path(__file__).resolve().parent
 OUT = BASE.parent.parent
 END = "2026-11-30"
+# BOJ Review 2026-J-11, Chart 4(2). These are observation windows, not
+# regression samples. Chart 3 instead tracks cumulative changes from Aug 2024.
+WINDOWS = (
+    ("mean_2024_08_10_pct", "2024-08", "2024-10"),
+    ("mean_2026_04_06_pct", "2026-04", "2026-06"),
+)
+COMPONENTS = ["mof", "expected", "tp", "other"]
 KEYS = [
     "2020-06-30",
     "2022-06-30",
@@ -50,12 +57,69 @@ def save(out, name):
     out.to_csv(OUT / f"01_{name}.csv", float_format="%.8f")
 
 
+def boj_window(frame):
+    """Compare two groups of three month-ends, not the BOJ's policy effects."""
+    periods = frame.index.to_period("M")
+    means = {}
+    for key, first, last in WINDOWS:
+        window = pd.period_range(first, last, freq="M")
+        rows = frame.loc[periods.isin(window)]
+        if len(window) != 3 or not rows.index.to_period("M").equals(window):
+            raise ValueError(f"Expected one observation in each month of {first} to {last}")
+        if not np.isfinite(rows.to_numpy()).all():
+            raise ValueError(f"Missing or invalid observation in {first} to {last}")
+        # Use the same precision as 01_acm.csv. Do not round either mean before
+        # taking its difference, and do not pool the daily observations.
+        means[key] = rows.round(8).mean()
+    out = pd.DataFrame(means).rename_axis("series")
+    out["change_bp"] = (out.iloc[:, 1] - out.iloc[:, 0]) * 100
+    return out
+
+
+def save_boj_comparison(full, sensitivity):
+    summary = boj_window(full[COMPONENTS + ["ex_nak", "tp_nak"]])
+    specs = pd.DataFrame(sensitivity).set_index("spec")
+    # Only input rounding (8 decimals in percent) can break the identities.
+    np.testing.assert_allclose(
+        specs.observed_bp, specs.expected_bp + specs.tp_bp + specs.other_bp, rtol=0, atol=5e-6
+    )
+    np.testing.assert_allclose(
+        specs.loc["base", ["observed_bp", "expected_bp", "tp_bp", "other_bp"]].astype(float),
+        summary.loc[COMPONENTS, "change_bp"],
+        rtol=0,
+        atol=1e-8,
+    )
+    for terms in (["expected", "tp", "other"], ["ex_nak", "tp_nak"]):
+        total = summary.loc[terms].sum()
+        np.testing.assert_allclose(total.iloc[:2], summary.loc["mof"].iloc[:2], rtol=0, atol=3e-8)
+        np.testing.assert_allclose(total.change_bp, summary.at["mof", "change_bp"], rtol=0, atol=5e-6)
+    # Preserve the published six-row CSV schema and precision.
+    summary["change_bp"] = summary["change_bp"].map("{:.6f}".format)
+    save(summary, "boj_window_bp")
+    specs.to_csv(OUT / "01_boj_sensitivity.csv", float_format="%.6f")
+
+
 def decompose(df):
     sensitivity = []
+    window_sensitivity = []
     for label, (start, kwargs) in SPEC.items():
         x, info, ex_curve = acm(df.loc[start:], **kwargs)
         if label == "base":
             full, curve = x, ex_curve
+        components = x[["mof", "expected", "tp"]].assign(other=x.mof - x.fit)
+        window = boj_window(components)["change_bp"]
+        window_sensitivity.append(
+            dict(
+                spec=label,
+                first=x.index[0].date(),
+                last=x.index[-1].date(),
+                obs=len(x),
+                observed_bp=window.mof,
+                expected_bp=window.expected,
+                tp_bp=window.tp,
+                other_bp=window.other,
+            )
+        )
         for dt in KEYS:
             diff = (x.loc[END] - x.loc[dt]) * 100
             sensitivity.append(
@@ -91,6 +155,7 @@ def decompose(df):
     full = full.join(nd)
     full["other"] = full.mof - full.fit
     save(full, "acm")
+    save_boj_comparison(full, window_sensitivity)
     return full, curve
 
 
