@@ -1,0 +1,76 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NZ Super と日本の老齢年金｜実質IRRの比較</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#192f3d;font:15px/1.72 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}main{max-width:950px;margin:auto;padding:32px 20px}header{border-top:4px solid #173346;padding:15px 0}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(23px,4vw,34px);letter-spacing:-.04em}h2{font-size:18px}small,.sub{font-size:13px;color:#496170}b.label{color:#106e64;font-size:12px;letter-spacing:.1em}section,details{background:white;border:1px solid #dce3df;padding:20px;border-radius:12px;margin-bottom:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.score{font-size:clamp(31px,6vw,50px);letter-spacing:-.03em;font-weight:650;line-height:1.4}.nz{color:#00766c}.jp{color:#ad4724}.two section{border-top:4px solid currentColor;padding:15px 18px}.pair{display:flex;justify-content:space-between;align-items:center;gap:8px}button,select{font:inherit;color:inherit;background:white;border:1px solid #b7c7ce;border-radius:8px;padding:6px 10px;cursor:pointer}button:hover{background:#f1f9fa}input{display:block;width:100%;margin:12px 0;accent-color:#176c78;cursor:pointer}strong,output{font-weight:650}select{width:100%;margin-top:7px}svg{width:100%;display:block}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}th,td{padding:8px 2px;border-bottom:1px solid #e0e6e5}th:first-child,td:first-child{text-align:left}thead{background:#f3f7f6}summary{font-weight:bold;cursor:pointer}details p{margin:12px 0}a{color:#116682;text-underline-offset:3px}ul{padding-left:1.2em}.reading{border-left:3px solid #6e96a6;padding-left:12px;margin-top:10px}.caption{margin:6px 0;color:#526977;font-size:13px}#settings{gap:16px 30px}label{display:block}.tag{font-size:13px;font-weight:bold}.num{white-space:nowrap}footer{margin:20px 0;font-size:12px;color:#526977}
+@media(max-width:620px){main{padding:16px 12px}section,details{padding:14px}#settings{grid-template-columns:1fr;gap:10px}.two section{padding:12px 9px}.two{gap:8px}.tag{font-size:12px}table{font-size:12px}h2{font-size:16px}body{font-size:14px}.sub,small{font-size:12px}}
+@media print{body{background:white}section,details{break-inside:avoid}button,input{display:none}main{padding:0}}
+</style>
+<main><header><p><a href="https://p72.github.io/note-draft/%E5%85%AC%E7%9A%84%E5%B9%B4%E9%87%91%E3%81%AE%E5%9B%BD%E9%9A%9B%E6%AF%94%E8%BC%83/01_%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B8%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89%E3%81%A8%E6%97%A5%E6%9C%AC%E3%81%AE%E5%85%AC%E7%9A%84%E5%B9%B4%E9%87%91%E3%81%AEIRR%E3%82%92%E6%AF%94%E8%BC%83%E3%81%99%E3%82%8B.html">← 比較記事に戻る</a></p><b class="label">公的年金の比較　 /　2026年の給付水準</b>
+<h1>NZ Super と日本の老齢年金</h1>
+<p>老齢年金の費用をすべて給与に比例して負担したと仮定し、個人の実質内部収益率（IRR）を比べます。税引き前の年金額を使い、実質賃金と実質給付額を一定とします。</p>
+<div class="sub">20〜59歳に40回負担　／　60〜64歳は収支ゼロ　／　65歳から受給</div></header>
+<div class="two" aria-live="polite">
+<section class="nz"><b class="tag">NZ Super</b><div class="score" id="nr">1.32%</div><div class="sub" id="na">独居・年率</div></section>
+<section class="jp"><b class="tag">日本の会社員</b><div class="score" id="jr">0.22%</div><div class="sub" id="ja">基礎＋報酬比例・年率</div></section></div>
+<section><div class="pair"><h2>計算条件</h2><button id="reset">初期値に戻す</button></div>
+<noscript>初期条件の結果を表示中です。条件を変更するにはブラウザで開いてください。<style>#settings,#reset{display:none}</style></noscript><div id="settings" class="two">
+<label><span class="pair">受給終了年齢（誕生日まで）<output id="av">85歳・20年受給</output></span><input id="age" type="range" min="70" max="100" value="85"></label>
+<label>NZの受給区分<select id="home"><option value="1294.74">単身・独居</option><option value="1191.14">単身・同居</option><option value="984.28">カップルの1人分</option></select></label>
+<label class="nz"><span class="pair">NZの仮の負担率<output id="nv">11.74%</output></span><input id="nc" value="11.738882398723845" type="range" min="5" max="30" step="any"></label>
+<label class="jp"><span class="pair">日本の仮の負担率<output id="jv">17.35%</output></span><input id="jc" value="17.349415124190102" type="range" min="5" max="30" step="any"></label>
+</div><p class="caption">初期値は2024年4月〜2025年3月の老齢給付費を各国の給与総額で割った概算です。実際の税率や保険料率とは異なります。NZの受給区分は65歳以降を通じて同じとします。</p>
+</section>
+<section><h2>受給終了年齢と実質IRR</h2><p class="caption"><b class="nz">━ NZ Super</b>　 <b class="jp">┄ 日本</b>　 縦線は選択した年齢</p>
+<svg viewBox="0 0 700 235" id="plot" role="img" aria-label="70歳から100歳までの受給終了年齢別の実質内部収益率"><g font-size="12" fill="#455d6c"><path stroke="#e1e8e9" d="M43 201 H683"/><text x="35" y="205" text-anchor="end">-6%</text><path stroke="#e1e8e9" d="M43 159.44444444444446 H683"/><text x="35" y="163.44444444444446" text-anchor="end">-4%</text><path stroke="#e1e8e9" d="M43 117.88888888888889 H683"/><text x="35" y="121.88888888888889" text-anchor="end">-2%</text><path stroke="#799197" d="M43 76.33333333333334 H683"/><text x="35" y="80.33333333333334" text-anchor="end">0%</text><path stroke="#e1e8e9" d="M43 34.77777777777778 H683"/><text x="35" y="38.77777777777778" text-anchor="end">2%</text><text x="43" y="223" text-anchor="middle">70</text><text x="149.66666666666669" y="223" text-anchor="middle">75</text><text x="256.33333333333337" y="223" text-anchor="middle">80</text><text x="363" y="223" text-anchor="middle">85</text><text x="469.6666666666667" y="223" text-anchor="middle">90</text><text x="576.3333333333334" y="223" text-anchor="middle">95</text><text x="683" y="223" text-anchor="middle">100</text><path stroke="#85939b" stroke-dasharray="3 3" d="M363 14V201"/><polyline fill="none" stroke="#00766c" stroke-width="2.6" stroke-dasharray="none" points="43,151.00541554744547 64.33333333333333,134.0657868308851 85.66666666666666,120.5761100180907 107,109.4997444375557 128.33333333333331,100.19745585752382 149.66666666666669,92.24891546476695 171,85.36377926117672 192.33333333333334,79.33352631853954 213.66666666666666,74.00360362574362 235,69.25643980811542 256.33333333333337,65.000624796795 277.66666666666663,61.16376029168689 299,57.68758625020525 320.3333333333333,54.52456850938411 341.6666666666667,51.635453038143005 363,48.98747669706332 384.3333333333333,46.55303432270151 405.6666666666667,44.308669581758224 427,42.234299806003875 448.3333333333333,40.31261273687217 469.6666666666667,38.52859147576623 491,36.86913635266727 512.3333333333333,35.32276097315308 533.6666666666667,33.87934568621043 555,32.529935966021945 576.3333333333334,31.266576263742323 597.6666666666666,30.08217212065973 619,28.970374985147245 640.3333333333334,27.92548540865741 661.6666666666666,26.94237122619584 683,26.016398035183627"/><circle fill="#00766c" stroke="white" stroke-width="1.5" cx="363" cy="48.98747669706332" r="5"/><polyline fill="none" stroke="#ad4724" stroke-width="2.6" stroke-dasharray="6 3" points="43,186.45451879742467 64.33333333333333,167.439809373719 85.66666666666666,152.31691339442716 107,139.9085335387614 128.33333333333331,129.48972264327426 149.66666666666669,120.58492104672345 171,112.86654173426406 192.33333333333334,106.09998909679182 213.66666666666666,100.11186994690445 235,94.7706299001731 256.33333333333337,89.9742383381945 277.66666666666663,85.64206658365211 299,81.70936297566097 320.3333333333333,78.1233926263863 341.6666666666667,74.84067664327515 363,71.82497675131862 384.3333333333333,69.0457970723511 405.6666666666667,66.47725214820517 427,64.09719914226173 448.3333333333333,61.886563775500484 469.6666666666667,59.82881047939491 491,57.90952137495711 512.3333333333333,56.11605839830672 533.6666666666667,54.437289679848675 555,52.86336609942624 576.3333333333334,51.38553740427398 597.6666666666666,49.995999801374474 619,48.68776879780488 640.3333333333334,47.45457245110932 661.6666666666666,46.290761237752314 683,45.19123154334069"/><circle fill="#ad4724" stroke="white" stroke-width="1.5" cx="363" cy="71.82497675131862" r="5"/></g></svg>
+<div id="read" class="reading">85歳まで受給した場合、NZの実質IRRが1.10ポイント高くなります。 日本の負担率を固定すると、NZの負担率が17.34%のときに両国のIRRが一致します。</div></section>
+<section><h2>年額と生涯収支</h2><table><thead><tr><th>項目</th><th class="nz">NZ（NZドル）</th><th class="jp">日本（円）</th></tr></thead><tbody id="rows"><tr><td>年収</td><td>89,960</td><td>5,460,000</td></tr><tr><td>年間負担額（仮定）</td><td>10,560</td><td>947,278</td></tr><tr><td>年金年額</td><td>33,663</td><td>2,044,350</td></tr><tr><td>年金額 ÷ 年収</td><td>37.42%</td><td>37.44%</td></tr><tr><td>累計負担</td><td>422,412</td><td>37,891,123</td></tr><tr><td>累計給付</td><td>673,265</td><td>40,887,008</td></tr><tr><td>給付 ÷ 負担</td><td>1.59倍</td><td>1.08倍</td></tr><tr><td>回収年齢</td><td>77.5歳</td><td>83.5歳</td></tr></tbody></table><p class="caption">金額は各国通貨で四捨五入。回収年齢は割引なしで累計受給額が負担額に追いつく年齢です。年の途中は月割りに相当する近似です。</p></section>
+<section><h2>日本の負担に何を含めるか</h2><table><thead><tr><th>負担の範囲</th><th>年収比</th><th>実質IRR</th></tr></thead><tbody id="alt"><tr><td>老齢給付費から推計（初期値）</td><td>17.35%</td><td>0.22%</td></tr><tr><td>厚生年金の労使合計</td><td>18.30%</td><td>0.06%</td></tr><tr><td>厚生年金の本人分</td><td>9.15%</td><td>2.01%</td></tr></tbody></table><p class="caption">下の2行は国庫負担を加えず、障害・遺族年金も含む保険料に対して本人の老齢給付のみを計算。上の比較とは負担の範囲が違います。</p></section>
+<details open><summary>計算方法と解釈</summary>
+<p><b>NZの負担率</b>　NZ Superは一般税財源で、個人別の専用保険料はありません。NZ財務省の2024年6月期支出から同年3月までの9か月分を引き、2025年3月までの9か月分を足しました。（21,574 − 15,941 ＋ 17,187）÷ 194,396.7 ＝ 11.74%（単位は百万NZドル）。分母は内国歳入庁の給与所得統計です。</p>
+<p><b>日本の負担率</b>　2024年度末の受給者の年金総額に占める老齢・退職分は（455,817 ＋ 30,790）÷ 583,311 ＝ 83.42%（単位は億円）。これを年度の公的年金給付費に掛け、55.3401兆円 × 83.42% ÷ 賃金・俸給266.0929兆円 ≈ 17.35% としました。年度末の構成比で支出の内訳を近似しています。給与の統計はNZが税務統計、日本が国民経済計算で、対象範囲は完全には一致しません。</p>
+<p><b>給与と年金</b>　NZは2026年6月期の週給1,730 NZドルを52倍し、同年4月の税引き前隔週給付を26倍。日本は厚生労働省の男性モデルの平均標準報酬月額45.5万円を12倍。全期間に2003年4月以降の給付乗率を適用し、年額は847,300円 ＋ 455,000円 × 0.005481 × 480か月としました。両国の賃金モデルは性別・集計方法が異なります。</p>
+<p><b>計算式</b>　年齢 t での純受取額を C(t) とし、Σ C(t) ÷ (1＋r)<sup>t−20</sup> ＝ 0 を満たす年率 r を二分法で求めます。終了年齢の前年が最後の給付です。生存確率で重み付けせず、受給資格は満たすものとします。</p>
+<p><b>読み方</b>　この比較には現在の人口構成や就業率も反映されます。個別の税負担、積立金の出入、将来の賃金・年金改定、受給中の課税、KiwiSaverや企業年金は含めません。特定世代の実績や将来予測には使えません。</p></details>
+<details><summary>出典と参照箇所</summary><ul>
+<li><a href="https://assets.retirement.govt.nz/public/Uploads/Retirement-Income-Policy-Review/2025-RRIP/Review-of-Retirement-Income-Policies-2025_WEB.pdf">NZ退職委員会　2025年報告書</a>（財源）</li>
+<li><a href="https://www.treasury.govt.nz/sites/default/files/2025-05/fsgnz-9mths-mar25.pdf#page=24">NZ財務省　2025年3月期中間決算</a>（注記4、本文20頁）</li>
+<li><a href="https://figure.nz/chart/1WBMWhdK83UkwktV">NZ内国歳入庁　給与所得総額</a>（Figure.NZ掲載、2025年3月期）</li>
+<li><a href="https://www.stats.govt.nz/information-releases/labour-market-statistics-june-2026-quarter/">Stats NZ　2026年6月期労働統計</a>（QES、フルタイム換算、残業込み）</li>
+<li><a href="https://www.workandincome.govt.nz/products/benefit-rates/benefit-rates-april-2026.html">Work and Income　2026年4月給付表</a>（NZ Super、税引き前）</li>
+<li><a href="https://www.mhlw.go.jp/content/12501000/001711715.pdf">厚生労働省　2024年度の公的年金財政状況</a>（図表2-2-9の受給者欄、2-3-3）</li>
+<li><a href="https://www.stat.go.jp/data/nenkan/76nenkan/pdf/03.pdf#page=14">総務省　第76回日本統計年鑑</a>（表3-4、2024年度）</li>
+<li><a href="https://www.mhlw.go.jp/content/12500000/001704321.pdf#page=54">厚生労働省　2026年度年金額</a>（表7）</li>
+<li>日本年金機構　<a href="https://www.nenkin.go.jp/service/yougo/hagyo/hoshuhirei.html">報酬比例部分</a> ／ <a href="https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html">厚生年金保険料</a></li></ul></details>
+<footer>2027年1月2日作成　｜　数値は表示前に丸めず計算しています。</footer></main>
+<script>
+const el=id=>document.getElementById(id),nz=22820/194396.7,jp=55.3401*486607/583311/266.0929,W=1730*52,Y=455000*12,P=847300+455000*.005481*480;
+const pct=x=>(x*100).toFixed(2)+'%', money=x=>Math.round(x).toLocaleString('ja-JP');
+function irr(cost,pension,end){
+ let lo=-.6,hi=.6;
+ for(let n=0;n<60;n++){
+ let r=(lo+hi)/2,v=0;
+ for(let a=end-1;a>=20;a--)v=v/(1+r)+(a<60?-cost:a<65?0:pension);
+ if(v>0)lo=r;else hi=r;
+ }return (lo+hi)/2
+}
+function row(...a){return '<tr>'+a.map(t=>'<td>'+t+'</td>').join('')+'</tr>'}
+function refresh(){
+ const A=+el('age').value,R=+el('nc').value/100,S=+el('jc').value/100,B=+el('home').value*26,C=R*W,D=S*Y,H=A-65;
+ const u=irr(C,B,A),v=irr(D,P,A);
+ Object.entries({nr:pct(u),jr:pct(v),na:el('home').selectedOptions[0].text+'・年率',av:A+'歳・'+H+'年受給',nv:pct(R),jv:pct(S)}).forEach(([k,t])=>el(k).textContent=t);
+ el('read').textContent=A+'歳まで受給した場合、'+(Math.abs(u-v)<.00005?'両者の差は0.01ポイント未満です。':(u>v?'NZ':'日本')+'の実質IRRが'+(Math.abs(u-v)*100).toFixed(2)+'ポイント高くなります。')+' 日本の負担率を固定すると、NZの負担率が'+pct(S*(B/W)/(P/Y))+'のときに両国のIRRが一致します。';
+ el('rows').innerHTML=row('年収',money(W),money(Y))+row('年間負担額（仮定）',money(C),money(D))+row('年金年額',money(B),money(P))+row('年金額 ÷ 年収',pct(B/W),pct(P/Y))+row('累計負担',money(C*40),money(D*40))+row('累計給付',money(B*H),money(P*H))+row('給付 ÷ 負担',(B*H/(40*C)).toFixed(2)+'倍',(P*H/(40*D)).toFixed(2)+'倍')+row('回収年齢',(65+40*C/B).toFixed(1)+'歳',(65+40*D/P).toFixed(1)+'歳');
+ el('alt').innerHTML=[['老齢給付費から推計（初期値）',jp],['厚生年金の労使合計',.183],['厚生年金の本人分',.0915]].map(([label,t])=>row(label,pct(t),pct(irr(Y*t,P,A)))).join('');
+ const plot=el('plot'),w=Math.max(280,plot.clientWidth),h=235,left=43,right=w-17,x=a=>left+(right-left)*(a-70)/30;
+ plot.setAttribute('viewBox','0 0 '+w+' '+h);
+ let sets=[[C,B,'#00766c'],[D,P,'#ad4724']].map(([c,b,color])=>({color,p:Array.from({length:31},(_,i)=>irr(c,b,i+70)*100)}));
+ let k=sets.flatMap(s=>s.p),l=Math.floor(Math.min(0,...k)),m=Math.ceil(Math.max(0,...k)),y=t=>14+(m-t)*187/(m-l);
+ let g='';
+ for(let i=l;i<=m;i++){if(i%2&&m-l>8)continue;g+='<path stroke="'+(i?'#e1e8e9':'#799197')+'" d="M43 '+y(i)+' H'+right+'"/><text x="35" y="'+(y(i)+4)+'" text-anchor="end">'+i+'%</text>'}
+ for(let i=70;i<=100;i+=5)g+='<text x="'+x(i)+'" y="223" text-anchor="middle">'+i+'</text>';
+ g+='<path stroke="#85939b" stroke-dasharray="3 3" d="M'+x(A)+' 14V201"/>';
+ sets.forEach(({color,p},i)=>{g+='<polyline fill="none" stroke="'+color+'" stroke-width="2.6" stroke-dasharray="'+(i?'6 3':'none')+'" points="'+p.map((a,t)=>x(t+70)+','+y(a)).join(' ')+'"/><circle fill="'+color+'" stroke="white" stroke-width="1.5" cx="'+x(A)+'" cy="'+y(p[A-70])+'" r="5"/>'});
+ plot.innerHTML='<g font-size="12" fill="#455d6c">'+g+'</g>';
+}
+function reset(){el('age').value=85;el('nc').value=nz*100;el('jc').value=jp*100;el('home').selectedIndex=0;refresh()}
+el('settings').oninput=refresh;el('reset').onclick=reset;window.onresize=refresh;reset()
+</script></html>
